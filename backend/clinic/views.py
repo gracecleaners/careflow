@@ -525,6 +525,31 @@ def create_demo_environment(data):
     return {"id": user.id, "username": username, "password": password}, clinic
 
 
+def create_registered_clinic(item, data):
+    """Provision a clinic registration and its first administrator atomically."""
+    User = get_user_model()
+    clinic_name = str(item.clinic_name).strip()[:140]
+    base_username = str(data.get("username", "")).strip() or f"admin_{secrets.token_hex(4)}"
+    username = base_username
+    if User.objects.filter(username__iexact=username).exists():
+        raise ValueError("That username is already in use.")
+    password = str(data.get("password", "")) or secrets.token_urlsafe(12)
+    if len(password) < 10:
+        raise ValueError("Use an administrator password with at least 10 characters.")
+    names = item.contact_name.split()
+    with transaction.atomic():
+        clinic = Clinic.objects.create(name=clinic_name, email=item.email, phone=item.phone, active=True)
+        user = User.objects.create_user(username=username, password=password,
+            first_name=(names[0] if names else "Clinic")[:150],
+            last_name=(" ".join(names[1:]) or "Administrator")[:150],
+            email=item.email, is_active=True)
+        StaffProfile.objects.create(user=user, clinic=clinic, role="administrator")
+        item.provisioned_clinic = clinic
+        item.status = "approved"
+        item.save(update_fields=["provisioned_clinic", "status"])
+    return {"id": user.id, "username": username, "password": password}, clinic
+
+
 def send_brevo_transactional_email(recipient, recipient_name, subject, text_content):
     """Send a transactional message through Brevo's HTTPS API (Render Free compatible)."""
     if not (settings.CAREFLOW_BREVO_API_KEY and settings.DEFAULT_FROM_EMAIL):
@@ -562,29 +587,35 @@ def owner_registrations(request):
     try:
         data = body_json(request)
         item = ClinicRegistrationRequest.objects.get(pk=data.get("id"))
-        if data.get("provision_demo"):
-            if item.request_type != "demo":
-                return fail("Only demo access requests can be provisioned as demo workspaces.")
+        if data.get("provision_demo") or data.get("provision_clinic"):
+            is_demo_request = bool(data.get("provision_demo"))
+            expected_type = "demo" if is_demo_request else "clinic"
+            if item.request_type != expected_type:
+                return fail("This request type cannot be provisioned with that action.")
             if item.provisioned_clinic_id:
-                return fail("This request already has a private demo workspace.", 409)
+                return fail("This request already has a clinic workspace.", 409)
             try:
-                account, clinic = create_demo_environment({**data, "demo_clinic_name": item.clinic_name,
-                    "email": item.email, "first_name": item.contact_name.split(" ")[0],
-                    "last_name": " ".join(item.contact_name.split(" ")[1:]) or "Demo"})
+                if is_demo_request:
+                    account, clinic = create_demo_environment({**data, "demo_clinic_name": item.clinic_name,
+                        "email": item.email, "first_name": item.contact_name.split(" ")[0],
+                        "last_name": " ".join(item.contact_name.split(" ")[1:]) or "Demo"})
+                    item.provisioned_clinic = clinic
+                    item.status = "approved"
+                    item.save(update_fields=["provisioned_clinic", "status"])
+                else:
+                    account, clinic = create_registered_clinic(item, data)
             except ValueError as error:
                 return fail(str(error))
-            item.provisioned_clinic = clinic
-            item.status = "approved"
-            item.save(update_fields=["provisioned_clinic", "status"])
             public_base = settings.CAREFLOW_PUBLIC_URL or f"{request.scheme}://{request.get_host()}"
             login_url = f"{public_base}/clinic/{clinic.slug}/login"
             credentials_sent = False
-            email_subject = f"Your Careflow demo access · {item.clinic_name}"
-            email_text = (f"Hello {item.contact_name},\n\nYour private Careflow demo workspace is ready. "
-                "It starts with fictional sample records and is separate from other demo accounts. "
-                "You can try the clinic workflows; changes stay in your workspace.\n\n"
-                f"Clinic login: {login_url}\nUsername: {account['username']}\nPassword: {account['password']}\n\n"
-                "Please keep these credentials private. This demo access is temporary.")
+            workspace_kind = "demo workspace" if is_demo_request else "clinic workspace"
+            email_subject = f"Your Careflow clinic access · {item.clinic_name}"
+            email_text = (f"Hello {item.contact_name},\n\nYour Careflow {workspace_kind} is ready. "
+                + ("It starts with fictional sample records and is isolated from other demo accounts. "
+                   "Changes stay in your workspace.\n\n" if is_demo_request else "Your clinic administrator account is ready.\n\n")
+                + f"Clinic login: {login_url}\nUsername: {account['username']}\nPassword: {account['password']}\n\n"
+                + "Please keep these credentials private.")
             if settings.CAREFLOW_EMAIL_PROVIDER == "brevo":
                 credentials_sent = send_brevo_transactional_email(item.email, item.contact_name, email_subject, email_text)
             elif settings.EMAIL_HOST and settings.DEFAULT_FROM_EMAIL and settings.EMAIL_HOST_PASSWORD:
@@ -598,6 +629,8 @@ def owner_registrations(request):
         status = str(data.get("status", item.status))
         if status not in dict(ClinicRegistrationRequest.STATUS_CHOICES):
             return fail("Choose a valid registration status.")
+        if status == "approved" and not item.provisioned_clinic_id:
+            return fail("Provision the clinic workspace and administrator to approve this request.")
         item.status = status
         item.save(update_fields=["status"])
         return JsonResponse({"ok": True, "status": item.status})
