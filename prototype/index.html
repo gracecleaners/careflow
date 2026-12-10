@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f4" />
+    <title>Careflow — Clinic workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#overview" aria-label="Careflow home">
+          <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14 5h4v9h9v4h-9v9h-4v-9H5v-4h9z" fill="currentColor"/></svg></span>
+          <span class="brand-name">careflow<span>CLINIC OS</span></span>
+        </a>
+        <div class="clinic-switcher">
+          <div class="clinic-avatar">M</div>
+          <div class="clinic-meta"><strong>Maple Grove Clinic</strong><span>Kampala, Uganda</span></div>
+          <button class="icon-button switch-arrow" aria-label="Switch clinic">⌄</button>
+        </div>
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span>Overview</button>
+          <button class="nav-item" data-view="patients"><span class="nav-icon">♙</span>Patients<span class="nav-count">3</span></button>
+          <button class="nav-item" data-view="appointments"><span class="nav-icon">▦</span>Appointments</button>
+          <button class="nav-item" data-view="billing"><span class="nav-icon">＄</span>Billing & payments</button>
+          <button class="nav-item" data-view="pharmacy"><span class="nav-icon">✚</span>Pharmacy & stock<span class="nav-dot"></span></button>
+          <button class="nav-item" data-view="reports"><span class="nav-icon">▤</span>Reports</button>
+        </nav>
+        <div class="nav-label tools-label">MANAGE</div>
+        <nav class="main-nav" aria-label="Management navigation">
+          <button class="nav-item" data-view="team"><span class="nav-icon">♧</span>Team & access</button>
+          <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>Settings</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="sync-card"><span class="sync-icon">↗</span><div><strong>Health reporting</strong><small>Connected · synced 4 min ago</small></div><span class="green-pulse"></span></div>
+          <button class="profile-button"><span class="profile-avatar">AN</span><span class="profile-meta"><strong>Dr. Amina Nsubuga</strong><small>Clinic administrator</small></span><span class="profile-more">···</span></button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu icon-button" id="mobileMenu" aria-label="Toggle navigation">☰</button>
+          <div class="breadcrumbs"><span>Maple Grove Clinic</span><span class="crumb-slash">/</span><strong id="crumbCurrent">Overview</strong></div>
+          <div class="topbar-actions">
+            <label class="search-box"><span>⌕</span><input id="globalSearch" placeholder="Search patients, visits..." aria-label="Search patients and visits" /><kbd>⌘ K</kbd></label>
+            <button class="icon-button top-icon" id="helpButton" aria-label="Help">?</button>
+            <button class="icon-button top-icon notification-button" id="notificationsButton" aria-label="Notifications">♧<i></i></button>
+            <span class="top-divider"></span>
+            <button class="today-button" id="todayButton"><span>◷</span> Today <span class="today-date">Tue, 09 Dec</span><span class="caret">⌄</span></button>
+          </div>
+        </header>
+
+        <div class="page-wrap">
+          <section class="welcome-row">
+            <div><div class="eyebrow"><span class="live-dot"></span> TUESDAY, DECEMBER 9, 2026 <span class="eyebrow-sep">·</span> GOOD MORNING</div><h1 id="pageTitle">A good day to care, Amina.</h1><p class="welcome-sub" id="pageSubtitle">Here’s what’s happening at your clinic today.</p></div>
+            <button class="primary-button" id="addPatientButton"><span class="plus">＋</span> Register patient</button>
+          </section>
+
+          <section class="metrics-grid" aria-label="Today's clinic metrics">
+            <article class="metric-card"><div class="metric-head"><span>Patients today</span><span class="metric-icon mint">♙</span></div><div class="metric-number">36 <span class="metric-change positive">↗ 12%</span></div><div class="metric-foot"><span class="tiny-bars bars-green"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>vs. 32 yesterday</span></div></article>
+            <article class="metric-card"><div class="metric-head"><span>Waiting now</span><span class="metric-icon lavender">◷</span></div><div class="metric-number">08 <span class="metric-context">in queue</span></div><div class="metric-foot"><span class="status-pill status-wait">2 waiting &gt; 20 min</span></div></article>
+            <article class="metric-card"><div class="metric-head"><span>Collected today</span><span class="metric-icon peach">↗</span></div><div class="metric-number">UGX 1.84m</div><div class="metric-foot"><span class="metric-change positive">↗ 8.4%</span><span>vs. last Tuesday</span><span class="sparkline"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></article>
+            <article class="metric-card"><div class="metric-head"><span>Appointments</span><span class="metric-icon blue">▦</span></div><div class="metric-number">14 <span class="metric-context">scheduled</span></div><div class="metric-foot"><span class="avatar-stack"><i>JM</i><i>AK</i><i>+2</i></span><span>4 clinicians on duty</span></div></article>
+          </section>
+
+          <section class="dashboard-grid">
+            <article class="panel queue-panel">
+              <div class="panel-heading"><div><div class="panel-title-line"><h2>Patient queue</h2><span class="queue-live"><i></i> LIVE</span></div><p>Care in progress, at a glance</p></div><button class="text-action" data-view="appointments">View schedule <span>↗</span></button></div>
+              <div class="queue-tabs"><button class="queue-tab active" data-filter="all">All patients <span>8</span></button><button class="queue-tab" data-filter="waiting">Waiting <span>5</span></button><button class="queue-tab" data-filter="in-room">In consultation <span>3</span></button></div>
+              <div class="queue-table-wrap"><table class="queue-table"><thead><tr><th>PATIENT</th><th>REASON FOR VISIT</th><th>ARRIVED</th><th>STATUS</th><th></th></tr></thead><tbody id="queueBody">
+                <tr data-status="in-room"><td><div class="patient-cell"><span class="patient-avatar pa-peach">JN</span><span><strong>Joyce Nakato</strong><small>CF-2048 · 34 yrs</small></span></div></td><td>Follow-up · ANC</td><td>08:42 AM</td><td><span class="table-status in-room"><i></i> In consultation</span></td><td><button class="row-more" aria-label="More options">···</button></td></tr>
+                <tr data-status="waiting"><td><div class="patient-cell"><span class="patient-avatar pa-lilac">PK</span><span><strong>Peter Kato</strong><small>CF-2047 · 52 yrs</small></span></div></td><td>General consultation</td><td>09:06 AM</td><td><span class="table-status waiting"><i></i> Waiting · 18 min</span></td><td><button class="row-more" aria-label="More options">···</button></td></tr>
+                <tr data-status="waiting"><td><div class="patient-cell"><span class="patient-avatar pa-blue">GM</span><span><strong>Grace Mugisha</strong><small>CF-2046 · 27 yrs</small></span></div></td><td>Malaria symptoms</td><td>09:11 AM</td><td><span class="table-status waiting"><i></i> Waiting · 13 min</span></td><td><button class="row-more" aria-label="More options">···</button></td></tr>
+                <tr data-status="in-room"><td><div class="patient-cell"><span class="patient-avatar pa-green">DM</span><span><strong>David Muwonge</strong><small>CF-2045 · 8 yrs</small></span></div></td><td>Fever · Pediatrics</td><td>09:14 AM</td><td><span class="table-status in-room"><i></i> In consultation</span></td><td><button class="row-more" aria-label="More options">···</button></td></tr>
+                <tr data-status="waiting"><td><div class="patient-cell"><span class="patient-avatar pa-yellow">RM</span><span><strong>Ruth Mbabazi</strong><small>CF-2044 · 41 yrs</small></span></div></td><td>Blood pressure check</td><td>09:22 AM</td><td><span class="table-status waiting"><i></i> Waiting · 2 min</span></td><td><button class="row-more" aria-label="More options">···</button></td></tr>
+              </tbody></table></div>
+              <div class="panel-footer"><span>Showing <strong id="showingCount">5</strong> of 8 patients</span><button class="footer-link" data-view="patients">Open patient register <span>→</span></button></div>
+            </article>
+
+            <article class="panel appointments-panel">
+              <div class="panel-heading"><div><h2>Today’s appointments</h2><p>Tuesday · 9 December</p></div><button class="icon-button panel-kebab" aria-label="More appointment options">···</button></div>
+              <div class="appointment-summary"><div class="appointment-ring"><div><strong>14</strong><small>visits</small></div></div><div class="appointment-stats"><div><i class="legend-dot dot-complete"></i><span>Completed</span><strong>06</strong></div><div><i class="legend-dot dot-upcoming"></i><span>Upcoming</span><strong>05</strong></div><div><i class="legend-dot dot-missed"></i><span>Needs follow-up</span><strong>03</strong></div></div></div>
+              <div class="next-visit"><span class="next-icon">↗</span><div><small>NEXT UP · 09:45 AM</small><strong>Sarah Atim</strong><span>Review · Dr. K. Waiswa</span></div><button class="icon-button next-arrow" aria-label="Open appointment">→</button></div>
+              <button class="outline-button full-width" data-view="appointments">Open appointment book <span>→</span></button>
+            </article>
+          </section>
+
+          <section class="lower-grid">
+            <article class="panel revenue-panel"><div class="panel-heading"><div><h2>Revenue overview</h2><p>Daily collections this week</p></div><button class="select-button" id="revenueRange">This week <span>⌄</span></button></div><div class="revenue-total"><strong>UGX 6,420,000</strong><span class="metric-change positive">↗ 8.4%</span><small>vs. previous week</small></div><div class="chart-area"><div class="chart-y-labels"><span>2.0m</span><span>1.5m</span><span>1.0m</span><span>0.5m</span><span>0</span></div><div class="chart"><div class="chart-gridline g1"></div><div class="chart-gridline g2"></div><div class="chart-gridline g3"></div><div class="chart-gridline g4"></div><svg viewBox="0 0 620 150" preserveAspectRatio="none" role="img" aria-label="Revenue chart from Monday through Sunday"><defs><linearGradient id="fillRevenue" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#61b89c" stop-opacity=".24"/><stop offset="100%" stop-color="#61b89c" stop-opacity="0"/></linearGradient></defs><path class="chart-fill" d="M0,109 C38,101 47,77 88,84 S142,104 177,73 S232,54 266,67 S320,92 354,61 S411,38 443,53 S498,72 531,38 S580,22 620,27 L620,150 L0,150Z"/><path class="chart-line" d="M0,109 C38,101 47,77 88,84 S142,104 177,73 S232,54 266,67 S320,92 354,61 S411,38 443,53 S498,72 531,38 S580,22 620,27"/><circle cx="443" cy="53" r="5" class="chart-point"/></svg><div class="chart-x-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></div></div></article>
+            <article class="panel stock-panel"><div class="panel-heading"><div><div class="panel-title-line"><h2>Stock to watch</h2><span class="stock-alert-count">2</span></div><p>Items running low</p></div><button class="text-action" data-view="pharmacy">Inventory <span>↗</span></button></div><div class="stock-list"><div class="stock-row"><span class="drug-icon drug-orange">Rx</span><div class="drug-info"><strong>Artemether / Lumefantrine</strong><small>Antimalarial · 20/120mg</small></div><div class="stock-level"><span>12 packs left</span><div class="stock-meter"><i style="width:22%"></i></div></div><span class="stock-badge urgent">Low</span></div><div class="stock-row"><span class="drug-icon drug-blue">Rx</span><div class="drug-info"><strong>Amoxicillin</strong><small>Antibiotic · 250mg capsules</small></div><div class="stock-level"><span>18 packs left</span><div class="stock-meter"><i style="width:34%"></i></div></div><span class="stock-badge watch">Watch</span></div><div class="stock-row"><span class="drug-icon drug-violet">Rx</span><div class="drug-info"><strong>Paracetamol syrup</strong><small>Analgesic · 120mg / 5ml</small></div><div class="stock-level"><span>46 bottles left</span><div class="stock-meter"><i style="width:67%"></i></div></div><span class="stock-badge good">Healthy</span></div></div><div class="stock-footer"><span class="stock-footer-icon">✦</span><span>Stock forecast suggests reordering in <strong>4–6 days.</strong></span><button class="footer-link" data-view="pharmacy">Review <span>→</span></button></div></article>
+          </section>
+          <footer class="app-footer"><span>Careflow Clinic OS <i>·</i> Secure workspace</span><span><span class="green-pulse"></span> All systems operational <i>·</i> Last synced 4 min ago</span></footer>
+        </div>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-header"><div><span class="modal-kicker">NEW PATIENT</span><h2 id="modalTitle">Register a patient</h2><p>Add a patient to today’s clinic list.</p></div><button class="icon-button modal-close" id="closeModal" aria-label="Close">×</button></div><form id="patientForm"><label>Full name<input name="name" placeholder="e.g. Maria Kintu" required /></label><div class="form-row"><label>Phone number<input name="phone" placeholder="+256 7xx xxx xxx" /></label><label>Age<input name="age" type="number" min="0" max="120" placeholder="Years" /></label></div><label>Reason for visit<input name="reason" placeholder="e.g. General consultation" required /></label><div class="form-actions"><button type="button" class="outline-button" id="cancelModal">Cancel</button><button class="primary-button" type="submit">Add to queue <span>→</span></button></div></form></section></div>
+    <script src="app.js"></script>
+  </body>
+</html>
