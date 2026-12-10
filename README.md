@@ -66,6 +66,17 @@ pnpm dev
 
 Open `http://localhost:5173` and sign in with the administrator account you created in step 1. Vite proxies `/api` requests to Django.
 
+## Deploy on Render
+
+Careflow's `render.yaml` deploys one Docker web service that serves the built React app and Django API on the same origin, and uses PostgreSQL when `DATABASE_URL` is set. This keeps clinic login cookies and `/api` requests on one domain.
+
+1. Push the repository to GitHub, then create a Render Postgres database. Choose the same region for the database and web service. Render Free Postgres is suitable for a temporary trial only: it expires after 30 days and is deleted after the grace period. Choose a paid database for data you need to keep.
+2. In Render, choose **New → Blueprint**, connect the GitHub repository, and apply its `render.yaml`.
+3. When prompted for environment variables, enter the Postgres **internal** connection URL as `DATABASE_URL`; the Brevo API key as `CAREFLOW_BREVO_API_KEY`; your verified sender as `CAREFLOW_DEFAULT_FROM_EMAIL`; and owner username, email, and password as `CAREFLOW_OWNER_USERNAME`, `CAREFLOW_OWNER_EMAIL`, and `CAREFLOW_OWNER_PASSWORD`. Keep the API key and owner password secret.
+4. Render builds the React frontend into the Django image, runs migrations, creates the owner account once, and starts Gunicorn. Open the service's `onrender.com` URL, then sign in to `/owner` with the configured owner account.
+
+The Blueprint uses a Free web service by default. Render free web services can sleep when idle; Free Postgres is temporary. Upgrade the database before relying on the service to retain clinic records.
+
 To post the flexible wallet's daily charge automatically, schedule this command once per day in the clinic host's local timezone:
 
 ```sh

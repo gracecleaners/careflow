@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: careflow
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: CAREFLOW_EMAIL_PROVIDER
+        value: brevo
+      - key: CAREFLOW_BREVO_API_KEY
+        sync: false
+      - key: CAREFLOW_DEFAULT_FROM_EMAIL
+        sync: false
+      - key: CAREFLOW_OWNER_USERNAME
+        sync: false
+      - key: CAREFLOW_OWNER_PASSWORD
+        sync: false
+      - key: CAREFLOW_OWNER_EMAIL
+        sync: false

@@ -3,6 +3,7 @@ backend/__pycache__/
 backend/**/*.py[cod]
 backend/careflow.sqlite3
 backend/.env
+backend/staticfiles/
 frontend/node_modules/
 frontend/dist/
 frontend/.vite/
