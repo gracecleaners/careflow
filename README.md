@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Careflow Clinic OS
 
 Careflow is an original clinic operations website and clinic management application built with a React frontend and Django backend. Its public home page introduces the clinic workspace, and staff sign in to role-based clinic workflows backed by a persistent SQLite database.
@@ -85,4 +84,4 @@ By default Django creates `backend/careflow.sqlite3`. Set `CARE_FLOW_DB` to move
 This is a runnable local MVP, not a production clinical records service. Before storing real patient records, configure HTTPS, a production secret key, a production database with backups, access roles and clinic-level isolation, audit logging, retention and recovery rules, and a privacy/security review for the clinic’s jurisdiction. `DEBUG` is enabled for local development by default; do not expose the development server to the public internet.
 =======
 # careflow
->>>>>>> 854d2d117b448a696141da654afa184f5e3f30be
+
